@@ -2,7 +2,7 @@
 
 import { useSession } from "next-auth/react";
 
-export function ProfilePage() {
+export default function ProfilePage() {
     const { data:session }: { data: any } = useSession();
     return (
         <div>
