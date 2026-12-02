@@ -5,7 +5,7 @@ import { useState } from "react";
 export default function AdminProductPage() {
     const [status, setStatus] = useState("");
     const revalidate = async () => {
-        const res = await fetch(`${process.env.NEXT_PUBLIC_URL}/api/revalidate?tag=products&secret=Ananta`, {
+        const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/revalidate?tag=products&secret=Ananta`, {
             method: "POST",
         }
 
