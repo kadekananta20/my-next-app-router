@@ -1,5 +1,5 @@
 import { login, loginWithGoogle } from "@/lib/firebase/service";
-import { compare } from "bcrypt";
+import { compare } from "bcryptjs";
 import NextAuth, { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import GoogleProvider from "next-auth/providers/google";

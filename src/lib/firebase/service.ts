@@ -1,6 +1,6 @@
 import { addDoc, collection, doc, getDoc, getDocs, getFirestore, query, updateDoc, where } from "firebase/firestore"
 import app from "./init";
-import bcrypt from "bcrypt";
+import { hash } from "bcryptjs";
 
 const firestore = getFirestore(app);
 
@@ -40,7 +40,7 @@ if (users.length > 0) {
     return {status: false, statusCode: 400, message: "Email already exists"};
 } else {
     data.role = "member";
-    data.password = await bcrypt.hash(data.password, 10);
+    data.password = await hash(data.password, 10);
 
     try {
         await addDoc(collection(firestore, "users"), data)
